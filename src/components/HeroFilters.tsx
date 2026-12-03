@@ -1,5 +1,6 @@
 import { WILTON } from '../config/broker';
 import { cities, types, purposes, priceRanges } from '../data/properties';
+import { trackWhatsAppClick } from '../lib/analytics';
 import type { Filters } from '../types/filters';
 
 interface HeroFiltersProps {
@@ -160,6 +161,7 @@ export default function HeroFilters({ filters, onFilterChange }: HeroFiltersProp
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('hero_filters_cta')}
                 className="flex items-center gap-2 px-5 py-3 bg-green-500 text-white text-sm font-bold rounded-xl hover:bg-green-400 active:scale-95 transition-all duration-200 shadow-lg shadow-green-900/30"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -181,7 +183,10 @@ export default function HeroFilters({ filters, onFilterChange }: HeroFiltersProp
               <div className="relative w-72 sm:w-80 lg:w-96 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10">
                 <img
                   src={WILTON.photo}
-                  alt="Wilton Mendes — Corretor de Imóveis"
+                  alt="Wilton Mendes — Corretor de Imóveis em Manaus"
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-auto object-cover object-top"
                   style={{ minHeight: '420px', objectPosition: 'center top' }}
                 />

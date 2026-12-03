@@ -1,5 +1,6 @@
 import type { Property } from '../data/properties';
 import { WILTON } from '../config/broker';
+import { trackWhatsAppClick } from '../lib/analytics';
 
 interface PropertyCardProps {
   property: Property;
@@ -24,6 +25,11 @@ export default function PropertyCard({ property, index = 0, onDetails }: Propert
   const delay = `${index * 0.08}s`;
 
   const handleWhatsApp = () => {
+    trackWhatsAppClick('property_card', {
+      property_id: property.id,
+      property_code: property.code,
+      property_title: property.title,
+    });
     const msg = encodeURIComponent(
       `Olá Wilton! Tenho interesse no imóvel: *${property.title}* (${property.code}). Pode me dar mais informações?`
     );
@@ -40,9 +46,10 @@ export default function PropertyCard({ property, index = 0, onDetails }: Propert
       <div className="relative w-full h-52 overflow-hidden">
         <img
           src={property.image}
-          alt={`Foto do imóvel: ${property.title}`}
+          alt={`${property.type} ${property.title} em ${property.neighborhood}, ${property.city}`}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         {/* Type badge */}
         <span className={`absolute top-3 right-3 ${tagColor} text-white text-xs font-bold px-3 py-1 rounded-full shadow-md`}>
@@ -112,7 +119,11 @@ export default function PropertyCard({ property, index = 0, onDetails }: Propert
         <div className="flex items-center gap-2 mb-3 p-2.5 bg-slate-50 rounded-xl border border-slate-100">
           <img
             src={WILTON.photo}
-            alt="Wilton Mendes"
+            alt="Wilton Mendes, corretor de imóveis"
+            width={32}
+            height={32}
+            loading="lazy"
+            decoding="async"
             className="w-8 h-8 rounded-full object-cover object-top border-2 border-blue-200 shrink-0"
           />
           <div className="min-w-0">

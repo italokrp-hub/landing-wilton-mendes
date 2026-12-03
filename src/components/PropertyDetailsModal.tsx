@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Property } from '../data/properties';
 import { WILTON } from '../config/broker';
+import { trackPropertyView, trackWhatsAppClick } from '../lib/analytics';
 
 interface Props {
   property: Property;
@@ -14,6 +15,20 @@ export default function PropertyDetailsModal({ property, onClose }: Props) {
   const [imgIndex, setImgIndex] = useState(0);
   const backdropRef = useRef<HTMLDivElement>(null);
   const images = property.images?.length ? property.images : [property.image];
+
+  // Track property view on open
+  useEffect(() => {
+    trackPropertyView({
+      id: property.id,
+      title: property.title,
+      code: property.code,
+      type: property.type,
+      purpose: property.purpose,
+      price: property.price,
+      neighborhood: property.neighborhood,
+      city: property.city,
+    });
+  }, [property]);
 
   // Lock body scroll & handle ESC
   useEffect(() => {
@@ -34,6 +49,11 @@ export default function PropertyDetailsModal({ property, onClose }: Props) {
   const nextImg = () => setImgIndex(i => (i + 1) % images.length);
 
   const handleWhatsApp = () => {
+    trackWhatsAppClick('property_modal_whatsapp', {
+      property_id: property.id,
+      property_code: property.code,
+      property_title: property.title,
+    });
     const msg = encodeURIComponent(
       `Olá Wilton! Vi o empreendimento *${property.title}* (${property.code}) no seu portal e gostaria de mais informações. Poderia me ajudar?`
     );
@@ -41,6 +61,11 @@ export default function PropertyDetailsModal({ property, onClose }: Props) {
   };
 
   const handleVisit = () => {
+    trackWhatsAppClick('property_modal_visit', {
+      property_id: property.id,
+      property_code: property.code,
+      property_title: property.title,
+    });
     const msg = encodeURIComponent(
       `Olá Wilton! Gostaria de agendar uma visita ao empreendimento *${property.title}* (${property.code}). Quando seria possível?`
     );
@@ -157,7 +182,8 @@ export default function PropertyDetailsModal({ property, onClose }: Props) {
           <div style={{ position: 'relative', width: '100%', height: '220px', background: '#f1f5f9', flexShrink: 0 }}>
             <img
               src={images[imgIndex]}
-              alt={`Foto ${imgIndex + 1} do imóvel ${property.title}`}
+              alt={`Foto ${imgIndex + 1} do imóvel ${property.title} em ${property.neighborhood}, ${property.city}`}
+              decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
 

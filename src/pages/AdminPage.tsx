@@ -8,6 +8,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useProperties } from '../context/PropertiesContext';
 import { WILTON, ADMIN_PASSWORD } from '../config/broker';
+import { usePageMeta } from '../lib/seo';
 import type {
   Property,
   PropertyType,
@@ -415,6 +416,13 @@ function ImageGalleryManager({
 export default function AdminPage() {
   const navigate = useNavigate();
   const { properties, addProperty, deleteProperty, updateProperty } = useProperties();
+
+  usePageMeta({
+    title: 'Área Administrativa | Wilton Mendes Imóveis',
+    description: 'Painel administrativo restrito de gestão de imóveis.',
+    canonicalPath: '/admin',
+    robots: 'noindex, nofollow',
+  });
 
   // Auth
   const [authed, setAuthed] = useState(() => sessionStorage.getItem('wm_admin') === '1');

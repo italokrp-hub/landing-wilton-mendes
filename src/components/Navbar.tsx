@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import { WILTON } from '../config/broker';
+import { trackWhatsAppClick } from '../lib/analytics';
 
 export default function Navbar() {
   const waLink = `https://wa.me/${WILTON.whatsapp}?text=${encodeURIComponent('Olá Wilton! Gostaria de saber mais sobre seus imóveis disponíveis.')}`;
@@ -8,19 +10,21 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo / Identidade */}
-          <a href="/" className="flex items-center gap-3 group" aria-label="Wilton Mendes Corretor - Página inicial">
+          <Link to="/" className="flex items-center gap-3 group" aria-label="Wilton Mendes Imóveis - Página inicial">
             <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-blue-900/20 shadow-md group-hover:border-blue-700 transition-all duration-300">
               <img
                 src={WILTON.photo}
-                alt="Wilton Mendes"
+                alt="Wilton Mendes, corretor de imóveis em Manaus"
+                width={40}
+                height={40}
                 className="w-full h-full object-cover object-top"
               />
             </div>
             <div>
-              <span className="text-[15px] font-bold text-slate-900 tracking-tight leading-none">Wilton Mendes</span>
+              <span className="text-[15px] font-bold text-slate-900 tracking-tight leading-none">{WILTON.name}</span>
               <p className="text-[10px] text-blue-700 leading-none mt-0.5 font-semibold tracking-wide uppercase">Consultoria Imobiliária</p>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop CTA */}
           <div className="flex items-center gap-3">
@@ -30,6 +34,7 @@ export default function Navbar() {
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('component_navbar')}
               className="flex items-center gap-2 px-5 py-2 rounded-full bg-green-600 text-white text-sm font-bold hover:bg-green-500 active:scale-95 transition-all duration-200 shadow-md hover:shadow-green-500/30"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">

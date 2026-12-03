@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { FAQ_ITEMS } from '../data/faq';
+import { WILTON } from '../config/broker';
+import { trackWhatsAppClick } from '../lib/analytics';
+import { usePageMeta } from '../lib/seo';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const WA_NUMBER = '5592984138859';
+const CURRENT_YEAR = 2026;
+const WA_NUMBER = WILTON.whatsapp;
 const WA_BASE   = `https://wa.me/${WA_NUMBER}`;
 
 const waLink = (msg: string) =>
@@ -60,6 +66,7 @@ function WhatsAppFAB() {
       rel="noopener noreferrer"
       id="btn-whatsapp-fab"
       aria-label="Falar com Wilton no WhatsApp"
+      onClick={() => trackWhatsAppClick('floating_fab')}
       className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group"
       style={{ opacity: visible ? 1 : 0, transition: 'opacity 0.6s ease' }}
     >
@@ -99,6 +106,7 @@ function Navbar() {
     { label: 'Sobre', id: 'sobre' },
     { label: 'Serviços', id: 'servicos' },
     { label: 'Depoimentos', id: 'depoimentos' },
+    { label: 'Dúvidas', id: 'faq' },
     { label: 'Localização', id: 'localizacao' },
   ];
 
@@ -113,7 +121,9 @@ function Navbar() {
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
           <img
             src="/images/wilton.jpg"
-            alt="Wilton Mendes"
+            alt="Wilton Mendes, corretor de imóveis em Manaus"
+            width={40}
+            height={40}
             className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400 shrink-0"
           />
           <div className="text-left hidden sm:block">
@@ -146,6 +156,7 @@ function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             id="btn-header-whatsapp"
+            onClick={() => trackWhatsAppClick('navbar_desktop')}
             className="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-green-500 hover:bg-green-600 text-white text-sm font-bold rounded-full transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -185,6 +196,7 @@ function Navbar() {
               href={WA_MSG_GERAL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('navbar_mobile')}
               className="flex items-center justify-center gap-2 mt-2 px-5 py-3 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl transition-colors"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
@@ -208,7 +220,10 @@ function HeroSection() {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1920&q=80"
-          alt="Prédio de luxo com piscina em Manaus"
+          alt="Condomínio residencial de alto padrão com piscina e área de lazer em Manaus - AM"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
         />
         {/* Soft Shading Overlay: Darker on text area (left/top), lighter on building & pool (right/bottom) */}
@@ -226,20 +241,15 @@ function HeroSection() {
             CONSULTORIA IMOBILIÁRIA DE ALTO PADRÃO
           </span>
 
-          {/* Sub headline in Oswald uppercase */}
-          <h2
-            className="text-xl sm:text-2xl lg:text-3xl font-bold uppercase text-white tracking-wide mb-2 leading-tight drop-shadow-md"
-            style={{ fontFamily: "'Oswald', sans-serif" }}
-          >
-            ENCONTRE O IMÓVEL IDEAL EM MANAUS
-          </h2>
-
-          {/* Main Impact Headline (like DESCUBRA COMO... in reference) */}
+          {/* Main Impact Headline */}
           <h1
             className="text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase text-white tracking-tight leading-[0.98] mb-6 drop-shadow-xl"
             style={{ fontFamily: "'Oswald', sans-serif" }}
           >
-            COM SEGURANÇA E EXCLUSIVIDADE
+            <span className="block text-xl sm:text-2xl lg:text-3xl font-bold tracking-wide mb-2 leading-tight drop-shadow-md">
+              ENCONTRE O IMÓVEL IDEAL EM MANAUS
+            </span>
+            <span className="block">COM SEGURANÇA E EXCLUSIVIDADE</span>
           </h1>
 
           {/* Subtitle / Body text */}
@@ -264,6 +274,7 @@ function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               id="btn-hero-agendar"
+              onClick={() => trackWhatsAppClick('hero_cta')}
               className="flex items-center justify-center gap-3 px-8 py-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(251,191,36,0.5)] hover:shadow-[0_0_35px_rgba(251,191,36,0.7)] hover:scale-105 active:scale-95"
             >
               <svg className="w-6 h-6 text-slate-950 animate-wa-bounce" viewBox="0 0 24 24" fill="currentColor">
@@ -291,13 +302,20 @@ function HeroSection() {
           <div className="relative p-6 bg-slate-950/60 backdrop-blur-xl border border-white/15 rounded-3xl shadow-2xl">
              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-amber-400/30 to-blue-500/30 blur-xl opacity-60" />
              <div className="relative flex flex-col items-center">
-                <img src="/images/wilton.jpg" alt="Wilton Mendes" className="w-32 h-32 rounded-full object-cover border-4 border-amber-400/80 shadow-xl mb-4" />
-                <h3 className="text-white font-black text-xl flex items-center gap-1.5">
+                <img
+                  src="/images/wilton.jpg"
+                  alt="Wilton Mendes, consultor imobiliário de alto padrão em Manaus"
+                  width={128}
+                  height={128}
+                  decoding="async"
+                  className="w-32 h-32 rounded-full object-cover border-4 border-amber-400/80 shadow-xl mb-4"
+                />
+                <p className="text-white font-black text-xl flex items-center gap-1.5">
                   Wilton Mendes
                   <svg className="w-5 h-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                </h3>
+                </p>
                 <p className="text-slate-300 text-sm mb-4 text-center font-medium">Consultor de Elite<br/>em Manaus</p>
                 <div className="w-full h-px bg-white/15 mb-4" />
                 <div className="flex gap-4">
@@ -453,6 +471,7 @@ function ServicesSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 id={`btn-servico-${s.id}`}
+                onClick={() => trackWhatsAppClick(`service_${s.id}`)}
                 className="mt-5 inline-flex items-center gap-2 text-sm font-bold transition-colors"
                 style={{ color: s.color }}
               >
@@ -493,7 +512,9 @@ function AboutSection() {
             <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
               <img
                 src="/images/wilton.jpg"
-                alt="Wilton Mendes — Corretor de Imóveis e Consultor Imobiliário em Manaus"
+                alt="Wilton Mendes — Corretor de Imóveis e Consultor Imobiliário em Manaus (CRECI 7473)"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-96 object-cover object-top"
               />
               {/* Overlay badge */}
@@ -555,6 +576,7 @@ function AboutSection() {
               target="_blank"
               rel="noopener noreferrer"
               id="btn-sobre-agendar"
+              onClick={() => trackWhatsAppClick('about_cta')}
               className="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all duration-200 hover:shadow-xl hover:scale-105 active:scale-95"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
@@ -686,6 +708,7 @@ function ReviewsSection() {
             target="_blank"
             rel="noopener noreferrer"
             id="btn-reviews-cta"
+            onClick={() => trackWhatsAppClick('reviews_cta')}
             className="inline-flex items-center gap-3 px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all duration-200 hover:shadow-xl hover:scale-105 active:scale-95"
           >
             Quero ser o próximo caso de sucesso
@@ -783,6 +806,7 @@ function LocationSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 id="btn-contato-whatsapp"
+                onClick={() => trackWhatsAppClick('location_whatsapp')}
                 className="flex flex-col items-center gap-2 p-4 bg-green-500 hover:bg-green-600 text-white rounded-2xl transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95 text-center"
               >
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
@@ -816,6 +840,89 @@ function LocationSection() {
   );
 }
 
+// ── FAQ Section ───────────────────────────────────────────────────────────────
+function FAQSection() {
+  const { ref, inView } = useInView();
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section id="faq" className="py-24 bg-slate-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        {/* Header */}
+        <div
+          ref={ref}
+          className={`text-center mb-14 transition-all duration-700 ${
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">
+            Tire suas dúvidas
+          </span>
+          <h2
+            className="text-3xl sm:text-4xl font-black text-slate-900 mb-4"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
+            Perguntas Frequentes
+          </h2>
+          <div className="section-divider mx-auto mb-6" />
+          <p className="text-slate-500 max-w-2xl mx-auto text-base sm:text-lg">
+            Informações essenciais sobre compra, financiamento, documentação e atendimento imobiliário em Manaus.
+          </p>
+        </div>
+
+        {/* Accordion list (respostas mantidas no DOM para leitura por buscadores e LLMs) */}
+        <div className="space-y-4">
+          {FAQ_ITEMS.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div
+                key={item.question}
+                className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition-shadow hover:shadow-md"
+              >
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                  >
+                    <span className="text-base sm:text-lg font-bold text-slate-900">
+                      {item.question}
+                    </span>
+                    <svg
+                      className={`w-5 h-5 text-blue-600 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </h3>
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ── CTA Banner ────────────────────────────────────────────────────────────────
 function CTABanner() {
   const { ref, inView } = useInView();
@@ -839,6 +946,7 @@ function CTABanner() {
             target="_blank"
             rel="noopener noreferrer"
             id="btn-cta-banner-wa"
+            onClick={() => trackWhatsAppClick('cta_banner')}
             className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-green-500 hover:bg-green-600 text-white font-black text-lg rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-green-500/30 hover:scale-105 active:scale-95"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
@@ -865,7 +973,15 @@ function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img src="/images/wilton.jpg" alt="Wilton Mendes" className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400/40" />
+              <img
+                src="/images/wilton.jpg"
+                alt="Wilton Mendes — Corretor de Imóveis em Manaus"
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
+                className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400/40"
+              />
               <div>
                 <p className="text-white font-black text-sm leading-none">Wilton Mendes</p>
                 <p className="text-slate-500 text-xs">Negócios Imobiliários</p>
@@ -882,8 +998,15 @@ function Footer() {
             <ul className="space-y-2">
               {['Compra e Venda', 'Financiamento', 'Regularização', 'Administração de Imóveis'].map(s => (
                 <li key={s}>
-                  <a href={WA_MSG_GERAL} target="_blank" rel="noopener noreferrer"
-                    className="text-slate-500 hover:text-slate-300 text-xs transition-colors">{s}</a>
+                  <a
+                    href={WA_MSG_GERAL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick(`footer_service_${s.toLowerCase().replace(/\s+/g, '_')}`)}
+                    className="text-slate-500 hover:text-slate-300 text-xs transition-colors"
+                  >
+                    {s}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -914,12 +1037,20 @@ function Footer() {
         </div>
 
         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-600 text-xs text-center sm:text-left">
-            © {new Date().getFullYear()} Wilton Mendes Negócios Imobiliários. Todos os direitos reservados.
+          <p className="text-slate-500 text-xs text-center sm:text-left">
+            © {CURRENT_YEAR} Wilton Mendes Imóveis. Todos os direitos reservados.
           </p>
-          <p className="text-slate-600 text-xs text-center sm:text-right">
-            Corretor de Imóveis · <strong className="text-slate-500">CRECI 7473</strong> · Manaus/AM · Brasil
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 text-xs text-slate-500">
+            <span>
+              Corretor de Imóveis · <strong className="text-slate-400">CRECI 7473</strong> · Manaus/AM
+            </span>
+            <Link to="/privacidade" className="hover:text-white transition-colors">
+              Política de Privacidade
+            </Link>
+            <Link to="/termos" className="hover:text-white transition-colors">
+              Termos de Uso
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -928,6 +1059,14 @@ function Footer() {
 
 // ── App ───────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
+  usePageMeta({
+    title: 'Wilton Mendes Imóveis | Corretor de Imóveis em Manaus - AM',
+    description:
+      'Wilton Mendes Imóveis (CRECI 7473): corretor de imóveis em Manaus - AM com avaliação 5.0 no Google. Compra, venda, lançamentos, financiamento e regularização imobiliária com atendimento personalizado.',
+    canonicalPath: '/',
+    robots: 'index, follow',
+  });
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
@@ -938,6 +1077,7 @@ export default function LandingPage() {
         <AboutSection />
         <ReviewsSection />
         <LocationSection />
+        <FAQSection />
         <CTABanner />
       </main>
       <Footer />

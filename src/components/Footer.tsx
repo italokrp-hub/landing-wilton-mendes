@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom';
 import { WILTON } from '../config/broker';
+import { trackWhatsAppClick } from '../lib/analytics';
+
+const CURRENT_YEAR = 2026;
 
 export default function Footer() {
-  const year = new Date().getFullYear();
   const waLink = `https://wa.me/${WILTON.whatsapp}?text=${encodeURIComponent('Olá Wilton! Gostaria de uma consultoria imobiliária.')}`;
 
   return (
@@ -14,7 +17,11 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <img
                 src={WILTON.photo}
-                alt="Wilton Mendes"
+                alt="Wilton Mendes — Corretor de Imóveis em Manaus"
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="w-12 h-12 rounded-full object-cover object-top border-2 border-blue-500/40"
               />
               <div>
@@ -40,6 +47,7 @@ export default function Footer() {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('component_footer_phone')}
                   className="flex items-center gap-2.5 text-sm text-slate-400 hover:text-green-400 transition-colors group"
                 >
                   <svg className="w-4 h-4 text-green-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
@@ -118,6 +126,7 @@ export default function Footer() {
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick('component_footer_banner')}
             className="flex items-center gap-2.5 px-6 py-3 bg-green-500 text-white text-sm font-bold rounded-xl hover:bg-green-400 active:scale-95 transition-all duration-200 shrink-0 shadow-lg"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -130,11 +139,11 @@ export default function Footer() {
         {/* Divider & legal */}
         <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-slate-600 text-xs text-center sm:text-left">
-            © {year} {WILTON.name} · Consultoria Imobiliária · {WILTON.creci} · Todos os direitos reservados.
+            © {CURRENT_YEAR} {WILTON.brandName} · Consultoria Imobiliária · {WILTON.creci} · Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="text-slate-600 hover:text-white text-xs transition-colors">Política de Privacidade</a>
-            <a href="#" className="text-slate-600 hover:text-white text-xs transition-colors">Termos de Uso</a>
+            <Link to="/privacidade" className="text-slate-600 hover:text-white text-xs transition-colors">Política de Privacidade</Link>
+            <Link to="/termos" className="text-slate-600 hover:text-white text-xs transition-colors">Termos de Uso</Link>
           </div>
         </div>
       </div>
