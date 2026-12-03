@@ -252,7 +252,7 @@ export default function AudiencesSection() {
   };
 
   return (
-    <section id="publicos" className="py-20 sm:py-24 bg-white scroll-mt-20">
+    <section id="publicos" className="pt-14 pb-20 sm:pt-16 sm:pb-24 bg-white scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center mb-12 sm:mb-16">

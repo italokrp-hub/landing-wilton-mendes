@@ -5,6 +5,7 @@ import { WILTON } from '../config/broker';
 import { trackWhatsAppClick } from '../lib/analytics';
 import { usePageMeta } from '../lib/seo';
 import AudiencesSection from '../components/AudiencesSection';
+import DevelopersMarquee from '../components/DevelopersMarquee';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const CURRENT_YEAR = 2026;
@@ -1201,6 +1202,7 @@ export default function LandingPage() {
       <main>
         <HeroSection />
         <TrustBar />
+        <DevelopersMarquee />
         <AudiencesSection />
         <ServicesSection />
         <AboutSection />
