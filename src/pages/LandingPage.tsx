@@ -121,7 +121,7 @@ function Navbar() {
               Wilton Mendes
             </p>
             <p className={`text-[10px] font-medium leading-none transition-colors ${scrolled ? 'text-slate-500' : 'text-white/70'}`}>
-              Negócios Imobiliários · CRECI 7473
+              Negócios Imobiliários
             </p>
           </div>
         </button>
@@ -253,7 +253,7 @@ function HeroSection() {
             <span className="text-slate-400">•</span>
             <span>39 avaliações</span>
             <span className="text-slate-400">•</span>
-            <span className="text-blue-400 font-bold">CRECI 7473</span>
+            <span className="text-amber-300 font-semibold">Atendimento Exclusivo</span>
           </div>
 
           {/* CTA Buttons (Pill shape matching reference) */}
@@ -334,7 +334,7 @@ function TrustBar() {
   const stats = [
     { value: '5.0', label: 'Avaliação Google', icon: '⭐' },
     { value: '39', label: 'Clientes avaliaram', icon: '👥' },
-    { value: 'CRECI', label: '7473 — Registrado', icon: '📋' },
+    { value: '100%', label: 'Assessoria Completa', icon: '🛡️' },
     { value: 'Manaus', label: 'Especialista local', icon: '📍' },
   ];
   return (
@@ -474,7 +474,7 @@ function AboutSection() {
 
   const highlights = [
     { icon: '🏆', title: 'Avaliação 5.0', desc: 'Nota máxima no Google com 39 clientes satisfeitos' },
-    { icon: '📋', title: 'CRECI 7473', desc: 'Registro ativo no Conselho Regional de Corretores' },
+    { icon: '💎', title: 'Atendimento Personalizado', desc: 'Curadoria sob medida e foco total no seu objetivo' },
     { icon: '🤝', title: 'Atendimento ético', desc: 'Transparência e honestidade em cada negociação' },
     { icon: '⚡', title: 'Resultado ágil', desc: 'Processos enxutos para você economizar tempo' },
   ];
@@ -499,7 +499,7 @@ function AboutSection() {
               {/* Overlay badge */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/90 to-transparent p-6">
                 <p className="text-white font-black text-lg">Wilton Mendes</p>
-                <p className="text-slate-300 text-sm">Corretor de Imóveis · CRECI 7473</p>
+                <p className="text-slate-300 text-sm">Consultor Imobiliário · Alto Padrão</p>
                 <div className="flex items-center gap-2 mt-2">
                   <Stars />
                   <span className="text-amber-400 font-bold text-sm">5.0 no Google</span>
@@ -531,7 +531,7 @@ function AboutSection() {
             </h2>
             <div className="section-divider mb-6" />
             <p className="text-slate-600 leading-relaxed mb-4">
-              Nascido e criado em Manaus, conheço o mercado imobiliário local como poucos. Como um profissional com amplo conhecimento no mercado imobiliário, acompanhei centenas de famílias e investidores a realizarem seus sonhos — sempre com honestidade, clareza e dedicação total ao cliente.
+              Nascido e criado em Manaus, conheço o mercado imobiliário local como poucos. Como corretor de imóveis (CRECI 7473) com amplo conhecimento da região, acompanhei centenas de famílias e investidores a realizarem seus sonhos — sempre com honestidade, clareza e dedicação total ao cliente.
             </p>
             <p className="text-slate-600 leading-relaxed mb-8">
               Meu compromisso vai além da venda: fico ao seu lado desde a busca do imóvel até a assinatura das escrituras. Porque comprar ou vender um imóvel é uma das decisões mais importantes da sua vida — e você merece um profissional à altura dessa responsabilidade.
@@ -868,11 +868,11 @@ function Footer() {
               <img src="/images/wilton.jpg" alt="Wilton Mendes" className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400/40" />
               <div>
                 <p className="text-white font-black text-sm leading-none">Wilton Mendes</p>
-                <p className="text-slate-500 text-xs">Negócios Imobiliários · CRECI 7473</p>
+                <p className="text-slate-500 text-xs">Negócios Imobiliários</p>
               </div>
             </div>
             <p className="text-slate-500 text-xs leading-relaxed">
-              Corretor de imóveis registrado no CRECI-AM sob o nº 7473. Especialista no mercado imobiliário de Manaus e região.
+              Especialista no mercado imobiliário de Manaus e região, com consultoria exclusiva e assessoria completa.
             </p>
           </div>
 
@@ -918,7 +918,7 @@ function Footer() {
             © {new Date().getFullYear()} Wilton Mendes Negócios Imobiliários. Todos os direitos reservados.
           </p>
           <p className="text-slate-600 text-xs text-center sm:text-right">
-            Corretor de Imóveis · <strong className="text-slate-500">CRECI-AM 7473</strong> · Manaus/AM · Brasil
+            Corretor de Imóveis · <strong className="text-slate-500">CRECI 7473</strong> · Manaus/AM · Brasil
           </p>
         </div>
       </div>

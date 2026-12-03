@@ -118,7 +118,7 @@ export default function PropertyCard({ property, index = 0, onDetails }: Propert
           <div className="min-w-0">
             <p className="text-[10px] text-slate-400 font-medium leading-none">Corretor responsável</p>
             <p className="text-sm font-bold text-slate-800 leading-tight">{WILTON.name}</p>
-            <p className="text-[10px] text-slate-500 truncate">{WILTON.creci}</p>
+            <p className="text-[10px] text-slate-500 truncate">Consultoria Imobiliária</p>
           </div>
         </div>
 

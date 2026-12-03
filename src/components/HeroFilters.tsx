@@ -36,7 +36,7 @@ export default function HeroFilters({ filters, onFilterChange }: HeroFiltersProp
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.745 3.745 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.745 3.745 0 013.296-1.043A3.745 3.745 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.745 3.745 0 013.296 1.043 3.745 3.745 0 011.043 3.296A3.745 3.745 0 0121 12z" />
               </svg>
-              {WILTON.creci} &nbsp;·&nbsp; {WILTON.experience}
+              Atendimento Personalizado &nbsp;·&nbsp; {WILTON.experience}
             </div>
 
             {/* Headline */}
@@ -188,7 +188,7 @@ export default function HeroFilters({ filters, onFilterChange }: HeroFiltersProp
                 {/* Name overlay at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/95 to-transparent pt-12 pb-5 px-5">
                   <p className="text-white font-black text-lg leading-none">{WILTON.name}</p>
-                  <p className="text-blue-300 text-xs font-semibold mt-1">Corretor de Imóveis · {WILTON.creci}</p>
+                  <p className="text-blue-300 text-xs font-semibold mt-1">Consultor Imobiliário · Alto Padrão</p>
                   <div className="flex items-center gap-1.5 mt-2">
                     <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                     <span className="text-green-400 text-xs font-medium">Disponível para atendimento</span>

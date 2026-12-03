@@ -6,7 +6,7 @@ export const WILTON = {
   firstName: 'Wilton',
   phone: '92984138859',
   whatsapp: '5592984138859',
-  creci: 'CRECI-AM 12.345-F',
+  creci: 'CRECI 7473',
   experience: 'Profissional com amplo conhecimento no mercado imobiliário',
   site: 'wiltonmendescorretor.com.br',
   instagram: '@wiltonmendescorretor',

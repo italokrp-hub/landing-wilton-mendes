@@ -93,12 +93,6 @@ export default function Footer() {
                   {WILTON.instagram}
                 </a>
               </li>
-              <li className="pt-2">
-                <div className="px-3 py-2 bg-slate-800 rounded-lg border border-slate-700">
-                  <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider mb-0.5">Registro Profissional</p>
-                  <p className="text-sm font-bold text-blue-400">{WILTON.creci}</p>
-                </div>
-              </li>
               <li>
                 <a
                   href="/admin"
