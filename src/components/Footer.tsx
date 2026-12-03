@@ -25,12 +25,16 @@ export default function Footer() {
                 className="w-12 h-12 rounded-full object-cover object-top border-2 border-blue-500/40"
               />
               <div>
-                <span className="text-base font-bold text-white block">{WILTON.name}</span>
-                <p className="text-[11px] text-blue-400 font-semibold uppercase tracking-wide">Corretor de Imóveis</p>
+                <span className="text-sm sm:text-base font-bold text-white uppercase tracking-wide block">
+                  WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS
+                </span>
+                <p className="text-xs text-amber-400 font-medium mt-0.5">
+                  Do primeiro imóvel aos grandes investimentos.
+                </p>
               </div>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs mb-4">
-              Especialista em consultoria imobiliária, profissional com amplo conhecimento no mercado imobiliário em Manaus. Atendimento exclusivo e personalizado para você e sua família.
+              Especialista em negócios imobiliários em Manaus, com atendimento personalizado para você e sua família.
             </p>
             <div className="flex items-center gap-1.5">
               <div className="w-2 h-2 rounded-full bg-green-400" />
@@ -120,7 +124,7 @@ export default function Footer() {
         <div className="bg-gradient-to-r from-green-900/40 to-green-800/30 border border-green-700/30 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <p className="text-white font-bold">Pronto para encontrar seu imóvel?</p>
-            <p className="text-green-300 text-sm">Entre em contato agora e agende uma visita gratuita.</p>
+            <p className="text-green-300 text-sm">Entre em contato agora e receba orientação personalizada.</p>
           </div>
           <a
             href={waLink}
@@ -139,7 +143,7 @@ export default function Footer() {
         {/* Divider & legal */}
         <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-slate-600 text-xs text-center sm:text-left">
-            © {CURRENT_YEAR} {WILTON.brandName} · Consultoria Imobiliária · {WILTON.creci} · Todos os direitos reservados.
+            © {CURRENT_YEAR} WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS · {WILTON.creci} · Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-4">
             <Link to="/privacidade" className="text-slate-600 hover:text-white text-xs transition-colors">Política de Privacidade</Link>

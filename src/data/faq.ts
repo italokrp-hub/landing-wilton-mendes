@@ -5,28 +5,33 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Quais tipos de imóveis e bairros de Manaus vocês atendem?',
+    question: 'Você trabalha com o Minha Casa Minha Vida em Manaus?',
     answer:
-      'Atuamos com compra, venda e lançamentos de apartamentos de alto padrão, casas em condomínio, coberturas, salas comerciais e terrenos em toda Manaus e região metropolitana, incluindo Ponta Negra, Adrianópolis, Aleixo, Tarumã, Flores, Parque 10 de Novembro, Dom Pedro, Chapada e São Francisco.',
+      'Sim. Ofereço orientação sobre simulação de financiamento, possibilidades de subsídio e utilização do FGTS, conforme as regras aplicáveis.',
   },
   {
-    question: 'Como funciona o apoio para financiamento imobiliário?',
+    question: 'Qual renda preciso ter para comprar um apartamento em Manaus?',
     answer:
-      'Realizamos simulação personalizada junto aos principais bancos, orientamos sobre entrada, uso de FGTS e composição de renda, e acompanhamos toda a análise de crédito, vistoria de engenharia e assinatura do contrato até a liberação do recurso.',
+      'Depende do valor do imóvel, da entrada disponível e das condições de financiamento. Uma simulação personalizada ajuda a identificar oportunidades compatíveis com seu perfil.',
   },
   {
-    question: 'Posso agendar uma visita presencial ou consultoria online?',
+    question: 'Você trabalha com imóveis de médio e alto padrão?',
     answer:
-      'Sim. Você pode agendar atendimento presencial em nosso escritório no Edifício Atrium (São Francisco, Manaus) ou visitas guiadas aos imóveis de segunda a sábado, das 09:00 às 18:00, além de consultoria online por vídeo ou WhatsApp com horário flexível.',
+      'Sim. Atuo com imóveis de diferentes padrões, incluindo apartamentos, casas em condomínio, coberturas e lançamentos em regiões estratégicas de Manaus.',
   },
   {
-    question: 'Vocês fazem análise documental e regularização de imóveis?',
+    question: 'Você oferece consultoria para investidores imobiliários?',
     answer:
-      'Sim. Verificamos matrícula atualizada no cartório, certidões negativas, situação fiscal (IPTU), averbações, escritura e registro, garantindo total segurança jurídica antes de qualquer sinal ou assinatura de contrato.',
+      'Sim. Auxilio na identificação de oportunidades considerando localização, potencial de valorização, demanda, liquidez e possibilidades de geração de renda.',
   },
   {
-    question: 'Como funciona o atendimento personalizado com Wilton Mendes?',
+    question: 'Posso comprar um imóvel mesmo sem saber meu potencial de financiamento?',
     answer:
-      'Com atendimento direto do corretor Wilton Mendes (CRECI 7473), fazemos primeiro um mapeamento do seu objetivo e orçamento para selecionar apenas imóveis alinhados ao seu perfil, conduzindo negociação, documentação e entrega das chaves de ponta a ponta.',
+      'Sim. O atendimento pode começar com uma análise do perfil e uma simulação de crédito, sujeita à avaliação da instituição financeira.',
+  },
+  {
+    question: 'Preciso pagar para receber uma consultoria inicial?',
+    answer:
+      'Entre em contato para conhecer as condições do atendimento inicial e receber orientações sobre oportunidades para seu perfil.',
   },
 ];

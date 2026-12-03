@@ -13,10 +13,10 @@ const routes = [
   {
     path: '/',
     outFile: path.join(distDir, 'index.html'),
-    title: 'Wilton Mendes Imóveis | Corretor de Imóveis em Manaus - AM',
+    title: 'Wilton Mendes | Corretor de Imóveis em Manaus – AM',
     description:
-      'Wilton Mendes Imóveis (CRECI 7473): corretor de imóveis em Manaus - AM com avaliação 5.0 no Google. Compra, venda, lançamentos, financiamento e regularização imobiliária com atendimento personalizado.',
-    canonical: SITE_URL,
+      'Minha Casa Minha Vida, imóveis de médio e alto padrão, lançamentos e investimentos em Manaus. Consultoria personalizada. CRECI-AM 7473.',
+    canonical: `${SITE_URL}/`,
     robots: 'index, follow',
     prerender: true,
   },

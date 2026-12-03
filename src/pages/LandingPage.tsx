@@ -4,6 +4,7 @@ import { FAQ_ITEMS } from '../data/faq';
 import { WILTON } from '../config/broker';
 import { trackWhatsAppClick } from '../lib/analytics';
 import { usePageMeta } from '../lib/seo';
+import AudiencesSection from '../components/AudiencesSection';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const CURRENT_YEAR = 2026;
@@ -14,11 +15,11 @@ const waLink = (msg: string) =>
   `${WA_BASE}?text=${encodeURIComponent(msg)}`;
 
 const WA_MSG_GERAL     = waLink('Olá, Wilton! Vi seu site e gostaria de uma consultoria imobiliária em Manaus.');
-const WA_MSG_COMPRA    = waLink('Olá, Wilton! Quero ajuda para *comprar* um imóvel em Manaus. Pode me orientar?');
+const WA_MSG_COMPRA    = waLink('Olá, Wilton! Gostaria de ajuda para *comprar ou vender* um imóvel em Manaus. Pode me orientar?');
 
-const WA_MSG_FINANC    = waLink('Olá, Wilton! Quero saber mais sobre *financiamento imobiliário*. Como funciona a análise de crédito?');
-const WA_MSG_REGULAR   = waLink('Olá, Wilton! Tenho dúvidas sobre *regularização e documentação* de imóvel. Pode me ajudar?');
-const WA_MSG_ADMIN     = waLink('Olá, Wilton! Preciso de *administração do meu imóvel*. Pode me dar mais informações?');
+const WA_MSG_FINANC    = waLink('Olá, Wilton! Quero descobrir meu potencial de compra e saber mais sobre *financiamento imobiliário* em Manaus.');
+const WA_MSG_REGULAR   = waLink('Olá, Wilton! Preciso de orientação sobre *regularização e documentação* de imóvel. Pode me ajudar?');
+const WA_MSG_ADMIN     = waLink('Olá, Wilton! Quero saber mais sobre *administração do meu imóvel*. Pode me orientar?');
 const WA_MSG_AGENDAR   = waLink('Olá, Wilton! Gostaria de *agendar uma consultoria* presencial ou online. Qual sua disponibilidade?');
 
 // ── Intersection Observer hook ────────────────────────────────────────────────
@@ -118,26 +119,26 @@ function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
+        <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
           <img
             src="/images/wilton.jpg"
-            alt="Wilton Mendes, corretor de imóveis em Manaus"
+            alt="Wilton Mendes, especialista em negócios imobiliários em Manaus"
             width={40}
             height={40}
             className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400 shrink-0"
           />
-          <div className="text-left hidden sm:block">
-            <p className={`text-sm font-black leading-none transition-colors ${scrolled ? 'text-slate-900' : 'text-white'}`}>
-              Wilton Mendes
+          <div className="text-left min-w-0">
+            <p className={`text-[11px] sm:text-xs font-black uppercase tracking-tight leading-tight transition-colors ${scrolled ? 'text-slate-900' : 'text-white'}`}>
+              WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS
             </p>
-            <p className={`text-[10px] font-medium leading-none transition-colors ${scrolled ? 'text-slate-500' : 'text-white/70'}`}>
-              Negócios Imobiliários
+            <p className={`text-[10px] font-medium leading-tight mt-0.5 hidden sm:block transition-colors ${scrolled ? 'text-slate-500' : 'text-white/80'}`}>
+              Do primeiro imóvel aos grandes investimentos.
             </p>
           </div>
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center md:gap-5 lg:gap-7 shrink-0">
           {navItems.map(item => (
             <button
               key={item.id}
@@ -236,39 +237,41 @@ function HeroSection() {
         {/* Main Left Text Block (Reference Style Typography) */}
         <div className="flex-1 text-left flex flex-col items-start max-w-2xl">
           
-          {/* Top Tag / Sub-header (like MASTERCLASS in reference) */}
-          <span className="text-amber-400 font-bold uppercase tracking-widest text-xs sm:text-sm mb-2 drop-shadow">
-            CONSULTORIA IMOBILIÁRIA DE ALTO PADRÃO
+          {/* Top Tag / Sub-header */}
+          <span className="text-amber-400 font-bold uppercase tracking-widest text-xs sm:text-sm mb-3 drop-shadow">
+            ESPECIALISTA EM NEGÓCIOS IMOBILIÁRIOS EM MANAUS
           </span>
 
           {/* Main Impact Headline */}
           <h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase text-white tracking-tight leading-[0.98] mb-6 drop-shadow-xl"
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase text-white tracking-tight leading-[1.03] mb-6 drop-shadow-xl"
             style={{ fontFamily: "'Oswald', sans-serif" }}
           >
-            <span className="block text-xl sm:text-2xl lg:text-3xl font-bold tracking-wide mb-2 leading-tight drop-shadow-md">
-              ENCONTRE O IMÓVEL IDEAL EM MANAUS
-            </span>
-            <span className="block">COM SEGURANÇA E EXCLUSIVIDADE</span>
+            Seu próximo imóvel começa com a escolha certa.
           </h1>
 
           {/* Subtitle / Body text */}
           <p className="text-base sm:text-lg text-slate-100 font-normal leading-relaxed mb-6 max-w-xl drop-shadow">
-            Assessoria imobiliária completa para compra, venda e financiamento de imóveis de alto padrão e oportunidades únicas com Wilton Mendes.
+            Encontre oportunidades para conquistar seu primeiro imóvel, elevar seu padrão de vida ou investir em patrimônio. Conte com uma consultoria imobiliária personalizada em Manaus, alinhada aos seus objetivos.
           </p>
 
-          {/* Meta line (like 15/10 • 19h30 in reference) */}
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200 mb-8 bg-slate-900/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 shadow-lg">
-            <span className="text-amber-400">⭐ 5.0 no Google</span>
-            <span className="text-slate-400">•</span>
+          {/* Meta line */}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-semibold text-slate-200 mb-8 bg-slate-900/70 backdrop-blur-md px-4 py-2.5 rounded-2xl sm:rounded-full border border-white/10 shadow-lg">
+            <span className="inline-flex items-center gap-1.5 text-amber-400">
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              5,0 no Google
+            </span>
+            <span className="text-slate-400" aria-hidden="true">•</span>
             <span>39 avaliações</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-amber-300 font-semibold">Atendimento Exclusivo</span>
+            <span className="text-slate-400" aria-hidden="true">•</span>
+            <span className="text-amber-300 font-semibold">Atendimento Personalizado</span>
           </div>
 
-          {/* CTA Buttons (Pill shape matching reference) */}
+          {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-            {/* Primary CTA: Yellow/Green Vibrant Pill Button */}
+            {/* Primary CTA */}
             <a
               href={WA_MSG_AGENDAR}
               target="_blank"
@@ -277,34 +280,38 @@ function HeroSection() {
               onClick={() => trackWhatsAppClick('hero_cta')}
               className="flex items-center justify-center gap-3 px-8 py-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base sm:text-lg rounded-full transition-all duration-300 shadow-[0_0_25px_rgba(251,191,36,0.5)] hover:shadow-[0_0_35px_rgba(251,191,36,0.7)] hover:scale-105 active:scale-95"
             >
-              <svg className="w-6 h-6 text-slate-950 animate-wa-bounce" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-6 h-6 text-slate-950 animate-wa-bounce" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
-              Falar no WhatsApp
+              Encontre seu imóvel ideal
             </a>
 
-            {/* Secondary Floating White Pill CTA (matching 'Ver detalhes' in reference) */}
-            <button
-              onClick={() => document.getElementById('servicos')?.scrollIntoView({ behavior: 'smooth' })}
+            {/* Secondary Floating White Pill CTA */}
+            <a
+              href="#servicos"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('servicos')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-slate-100 text-slate-900 font-bold text-base rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-slate-200"
             >
-              <svg className="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              <svg className="w-5 h-5 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
-              Ver detalhes
-            </button>
+              Conheça meus serviços
+            </a>
           </div>
 
         </div>
 
         {/* Floating Mini Profile Desktop */}
         <div className="hidden lg:block">
-          <div className="relative p-6 bg-slate-950/60 backdrop-blur-xl border border-white/15 rounded-3xl shadow-2xl">
+          <div className="relative p-6 bg-slate-950/70 backdrop-blur-xl border border-white/15 rounded-3xl shadow-2xl w-72">
              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-amber-400/30 to-blue-500/30 blur-xl opacity-60" />
              <div className="relative flex flex-col items-center">
                 <img
                   src="/images/wilton.jpg"
-                  alt="Wilton Mendes, consultor imobiliário de alto padrão em Manaus"
+                  alt="Wilton Mendes, especialista em negócios imobiliários em Manaus"
                   width={128}
                   height={128}
                   decoding="async"
@@ -312,21 +319,27 @@ function HeroSection() {
                 />
                 <p className="text-white font-black text-xl flex items-center gap-1.5">
                   Wilton Mendes
-                  <svg className="w-5 h-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="w-5 h-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                 </p>
-                <p className="text-slate-300 text-sm mb-4 text-center font-medium">Consultor de Elite<br/>em Manaus</p>
+                <p className="text-slate-200 text-sm mb-4 text-center font-medium">Especialista Imobiliário<br/>em Manaus</p>
                 <div className="w-full h-px bg-white/15 mb-4" />
-                <div className="flex gap-4">
-                  <div className="text-center">
-                    <p className="text-amber-400 font-bold">💎</p>
-                    <p className="text-[10px] text-slate-300 uppercase tracking-wider font-semibold">Conhecimento</p>
+                <div className="grid grid-cols-2 gap-3 w-full">
+                  <div className="flex flex-col items-center text-center">
+                    <svg className="w-5 h-5 text-amber-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 3v18h18" />
+                      <path d="m19 9-5 5-4-4-3 3" />
+                    </svg>
+                    <p className="text-[10px] text-slate-200 uppercase tracking-wider font-semibold leading-tight">Inteligência de Mercado</p>
                   </div>
-                  <div className="w-px bg-white/15" />
-                  <div className="text-center">
-                    <p className="text-white font-bold">500+</p>
-                    <p className="text-[10px] text-slate-300 uppercase tracking-wider font-semibold">Negócios</p>
+                  <div className="flex flex-col items-center text-center border-l border-white/15 pl-3">
+                    <svg className="w-5 h-5 text-amber-400 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <polyline points="16 11 18 13 22 9" />
+                    </svg>
+                    <p className="text-[10px] text-slate-200 uppercase tracking-wider font-semibold leading-tight">Atendimento consultivo</p>
                   </div>
                 </div>
              </div>
@@ -350,23 +363,62 @@ function HeroSection() {
 function TrustBar() {
   const { ref, inView } = useInView();
   const stats = [
-    { value: '5.0', label: 'Avaliação Google', icon: '⭐' },
-    { value: '39', label: 'Clientes avaliaram', icon: '👥' },
-    { value: '100%', label: 'Assessoria Completa', icon: '🛡️' },
-    { value: 'Manaus', label: 'Especialista local', icon: '📍' },
+    {
+      value: '5,0',
+      label: 'Avaliação Google',
+      icon: (
+        <svg className="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      ),
+    },
+    {
+      value: '39',
+      label: 'Avaliações de clientes',
+      icon: (
+        <svg className="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+    {
+      value: WILTON.creci,
+      label: 'Corretor credenciado',
+      icon: (
+        <svg className="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+    },
+    {
+      value: 'Manaus',
+      label: 'Especialista local',
+      icon: (
+        <svg className="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      ),
+    },
   ];
   return (
-    <section className="bg-slate-900 py-10">
+    <section className="bg-slate-900 py-10 border-t border-white/10">
       <div ref={ref} className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((s, i) => (
           <div
-            key={i}
+            key={s.label}
             className={`flex flex-col items-center text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
             style={{ transitionDelay: `${i * 120}ms` }}
           >
-            <span className="text-3xl mb-2">{s.icon}</span>
-            <p className="text-2xl font-black text-white">{s.value}</p>
-            <p className="text-slate-400 text-sm font-medium">{s.label}</p>
+            <div className="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center mb-3">
+              {s.icon}
+            </div>
+            <p className="text-xl sm:text-2xl font-black text-white leading-tight">{s.value}</p>
+            <p className="text-slate-300 text-xs sm:text-sm font-medium mt-1">{s.label}</p>
           </div>
         ))}
       </div>
@@ -386,10 +438,10 @@ function ServicesSection() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
         </svg>
       ),
-      title: 'Compra e Venda',
-      description: 'Encontre o imóvel ideal para sua família ou venda seu imóvel com avaliação justa de mercado. Negociação transparente e segura do início ao fim.',
+      title: 'Compra e venda',
+      description: 'Do primeiro imóvel às propriedades de alto padrão, encontre oportunidades alinhadas ao seu perfil, orçamento e estilo de vida. Conte com acompanhamento personalizado durante toda a negociação.',
       cta: WA_MSG_COMPRA,
-      ctaLabel: 'Quero comprar / vender',
+      ctaLabel: 'Quero comprar ou vender',
       color: '#0a1628',
     },
     {
@@ -399,10 +451,10 @@ function ServicesSection() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       ),
-      title: 'Financiamento e Crédito',
-      description: 'Apoio completo na aprovação bancária com as melhores taxas disponíveis. Simulação, documentação e acompanhamento junto ao banco.',
+      title: 'Financiamento imobiliário',
+      description: 'Descubra seu potencial de compra, conheça as possibilidades de financiamento, utilização do FGTS e programas habitacionais como o Minha Casa Minha Vida. Receba orientação para encontrar condições compatíveis com seu perfil financeiro.',
       cta: WA_MSG_FINANC,
-      ctaLabel: 'Simular financiamento',
+      ctaLabel: 'Descobrir meu potencial de compra',
       color: '#1d4ed8',
     },
     {
@@ -412,10 +464,10 @@ function ServicesSection() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
         </svg>
       ),
-      title: 'Regularização e Documentação',
-      description: 'Segurança jurídica para sua transação. Análise de matrícula, averbações, certidões e escritura. Sem burocracia, sem surpresas.',
+      title: 'Regularização e documentação',
+      description: 'Orientação documental e acompanhamento das etapas necessárias para uma negociação imobiliária mais transparente, organizada e segura.',
       cta: WA_MSG_REGULAR,
-      ctaLabel: 'Regularizar meu imóvel',
+      ctaLabel: 'Preciso de orientação',
       color: '#065f46',
     },
     {
@@ -425,27 +477,30 @@ function ServicesSection() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
         </svg>
       ),
-      title: 'Administração de Imóveis',
-      description: 'Gestão profissional para investidores e proprietários. Captação de inquilinos, contratos, cobrança e manutenção predial com relatórios periódicos.',
+      title: 'Administração de imóveis',
+      description: 'Soluções para proprietários e investidores que desejam administrar seus imóveis com praticidade, organização e acompanhamento profissional.',
       cta: WA_MSG_ADMIN,
-      ctaLabel: 'Administrar meu imóvel',
+      ctaLabel: 'Quero administrar meu imóvel',
       color: '#7c3aed',
     },
   ];
 
   return (
-    <section id="servicos" className="py-24 bg-slate-50">
+    <section id="servicos" className="py-24 bg-slate-50 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Header */}
         <div ref={ref} className={`text-center mb-16 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">O que faço por você</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
             Serviços Especializados
           </h2>
+          <p className="text-slate-800 font-bold text-lg sm:text-xl mb-4">
+            Soluções imobiliárias para cada momento da sua vida.
+          </p>
           <div className="section-divider mx-auto mb-6" />
-          <p className="text-slate-500 max-w-2xl mx-auto text-lg">
-            Profissional com amplo conhecimento no mercado imobiliário de Manaus, com atendimento ético e personalizado para cada etapa da sua jornada.
+          <p className="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg">
+            Seja para conquistar seu primeiro imóvel, mudar para um endereço mais sofisticado, vender ou investir, ofereço uma consultoria personalizada para transformar seus objetivos em boas decisões imobiliárias.
           </p>
         </div>
 
@@ -492,14 +547,51 @@ function AboutSection() {
   const { ref, inView } = useInView();
 
   const highlights = [
-    { icon: '🏆', title: 'Avaliação 5.0', desc: 'Nota máxima no Google com 39 clientes satisfeitos' },
-    { icon: '💎', title: 'Atendimento Personalizado', desc: 'Curadoria sob medida e foco total no seu objetivo' },
-    { icon: '🤝', title: 'Atendimento ético', desc: 'Transparência e honestidade em cada negociação' },
-    { icon: '⚡', title: 'Resultado ágil', desc: 'Processos enxutos para você economizar tempo' },
+    {
+      title: 'Credibilidade comprovada',
+      desc: 'Reconhecimento de clientes que confiaram no meu trabalho.',
+      icon: (
+        <svg className="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+      ),
+    },
+    {
+      title: 'Inteligência imobiliária',
+      desc: 'Análise de mercado para identificar oportunidades alinhadas aos seus objetivos.',
+      icon: (
+        <svg className="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
+      ),
+    },
+    {
+      title: 'Atendimento personalizado',
+      desc: 'Uma consultoria que respeita seu perfil, orçamento e momento de vida.',
+      icon: (
+        <svg className="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <polyline points="16 11 18 13 22 9" />
+        </svg>
+      ),
+    },
+    {
+      title: 'Ética e transparência',
+      desc: 'Clareza, responsabilidade e profissionalismo em cada etapa da negociação.',
+      icon: (
+        <svg className="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+    },
   ];
 
   return (
-    <section id="sobre" className="py-24 bg-white">
+    <section id="sobre" className="py-24 bg-white scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -512,7 +604,7 @@ function AboutSection() {
             <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
               <img
                 src="/images/wilton.jpg"
-                alt="Wilton Mendes — Corretor de Imóveis e Consultor Imobiliário em Manaus (CRECI 7473)"
+                alt="Wilton Mendes — Corretor e Especialista Imobiliário em Manaus (CRECI-AM 7473)"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-96 object-cover object-top"
@@ -520,7 +612,7 @@ function AboutSection() {
               {/* Overlay badge */}
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/90 to-transparent p-6">
                 <p className="text-white font-black text-lg">Wilton Mendes</p>
-                <p className="text-slate-300 text-sm">Consultor Imobiliário · Alto Padrão</p>
+                <p className="text-slate-200 text-sm">Corretor e Especialista Imobiliário</p>
                 <div className="flex items-center gap-2 mt-2">
                   <Stars />
                   <span className="text-amber-400 font-bold text-sm">5.0 no Google</span>
@@ -538,34 +630,39 @@ function AboutSection() {
                 </svg>
               </div>
               <div className="leading-tight text-left">
-                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Experiência</p>
-                <p className="text-xs font-bold text-white tracking-wide">Comprovada</p>
+                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Atendimento</p>
+                <p className="text-xs font-bold text-white tracking-wide">Personalizado</p>
               </div>
             </div>
           </div>
 
           {/* Text side */}
           <div className={`transition-all duration-700 delay-200 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
-            <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">Quem é Wilton Mendes</span>
+            <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">Conheça seu especialista</span>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-4 leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              O consultor que você queria ter ao seu lado
+              Mais que imóveis, boas decisões para o seu futuro
             </h2>
             <div className="section-divider mb-6" />
             <p className="text-slate-600 leading-relaxed mb-4">
-              Nascido e criado em Manaus, conheço o mercado imobiliário local como poucos. Como corretor de imóveis (CRECI 7473) com amplo conhecimento da região, acompanhei centenas de famílias e investidores a realizarem seus sonhos — sempre com honestidade, clareza e dedicação total ao cliente.
+              Como corretor de imóveis em Manaus, credenciado pelo {WILTON.creci}, meu propósito é conectar pessoas às oportunidades certas, seja na conquista do primeiro imóvel, na busca por mais qualidade de vida, na aquisição de propriedades exclusivas ou na construção de patrimônio por meio de investimentos imobiliários.
+            </p>
+            <p className="text-slate-600 leading-relaxed mb-4">
+              Acredito que cada cliente possui objetivos, necessidades e momentos de vida diferentes. Por isso, meu atendimento é baseado em conhecimento de mercado, transparência, estratégia e acompanhamento personalizado.
             </p>
             <p className="text-slate-600 leading-relaxed mb-8">
-              Meu compromisso vai além da venda: fico ao seu lado desde a busca do imóvel até a assinatura das escrituras. Porque comprar ou vender um imóvel é uma das decisões mais importantes da sua vida — e você merece um profissional à altura dessa responsabilidade.
+              Mais do que intermediar negociações, meu compromisso é ajudar você a tomar decisões imobiliárias com confiança e segurança, do primeiro atendimento à entrega das chaves.
             </p>
 
-            {/* Highlights grid */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              {highlights.map((h, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl">
-                  <span className="text-2xl">{h.icon}</span>
+            {/* Highlights / Differentiators grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              {highlights.map((h) => (
+                <div key={h.title} className="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                  <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                    {h.icon}
+                  </div>
                   <div>
                     <p className="font-bold text-slate-900 text-sm">{h.title}</p>
-                    <p className="text-slate-500 text-xs leading-tight mt-0.5">{h.desc}</p>
+                    <p className="text-slate-600 text-xs leading-relaxed mt-0.5">{h.desc}</p>
                   </div>
                 </div>
               ))}
@@ -630,9 +727,9 @@ function ReviewsSection() {
 
         {/* Header */}
         <div ref={ref} className={`text-center mb-16 transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">O que dizem os clientes</span>
+          <span className="inline-block text-blue-600 text-sm font-bold uppercase tracking-widest mb-3">Histórias reais. Conquistas reais.</span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-4" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-            Avaliações Reais no Google
+            A confiança de quem já escolheu meu trabalho
           </h2>
           <div className="section-divider mx-auto mb-6" />
 
@@ -711,7 +808,7 @@ function ReviewsSection() {
             onClick={() => trackWhatsAppClick('reviews_cta')}
             className="inline-flex items-center gap-3 px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-all duration-200 hover:shadow-xl hover:scale-105 active:scale-95"
           >
-            Quero ser o próximo caso de sucesso
+            Quero dar meu próximo passo
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
           </a>
         </div>
@@ -932,13 +1029,12 @@ function CTABanner() {
         ref={ref}
         className={`max-w-4xl mx-auto px-4 sm:px-6 text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       >
-        <span className="inline-block text-amber-400 text-sm font-bold uppercase tracking-widest mb-4">Pronto para dar o próximo passo?</span>
+        <span className="inline-block text-amber-400 text-sm font-bold uppercase tracking-widest mb-4">O PRÓXIMO PASSO COMEÇA AQUI</span>
         <h2 className="text-3xl sm:text-5xl font-black text-white mb-6 leading-tight" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-          Fale com Wilton agora<br />
-          <span className="gradient-text">e realize seu sonho imobiliário</span>
+          Grandes conquistas começam <span className="gradient-text">com boas decisões.</span>
         </h2>
         <p className="text-slate-300 text-lg mb-10 max-w-2xl mx-auto">
-          Consultoria gratuita, sem compromisso. Respondo em minutos no WhatsApp.
+          Seja para morar, investir ou conquistar seu primeiro imóvel, estou preparado para ajudar você a encontrar a oportunidade certa em Manaus.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
@@ -950,13 +1046,16 @@ function CTABanner() {
             className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-green-500 hover:bg-green-600 text-white font-black text-lg rounded-2xl transition-all duration-200 hover:shadow-2xl hover:shadow-green-500/30 hover:scale-105 active:scale-95"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
-            Iniciar Consultoria Gratuita
+            Vamos conversar?
           </a>
           <a
             href="tel:+5592984138859"
-            className="inline-flex items-center justify-center gap-3 px-10 py-5 border-2 border-white/20 hover:border-white/50 text-white font-bold text-lg rounded-2xl transition-all duration-200 hover:bg-white/5"
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-5 border-2 border-white/20 hover:border-white/50 text-white font-bold text-lg rounded-2xl transition-all duration-200 hover:bg-white/5"
           >
-            (92) 98413-8859
+            <svg className="w-5 h-5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            {WILTON.phoneDisplay}
           </a>
         </div>
       </div>
@@ -983,12 +1082,16 @@ function Footer() {
                 className="w-10 h-10 rounded-full object-cover object-top border-2 border-amber-400/40"
               />
               <div>
-                <p className="text-white font-black text-sm leading-none">Wilton Mendes</p>
-                <p className="text-slate-500 text-xs">Negócios Imobiliários</p>
+                <p className="text-white font-black text-sm leading-tight uppercase tracking-wide">
+                  WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS
+                </p>
+                <p className="text-amber-400 text-xs font-medium mt-0.5">
+                  Do primeiro imóvel aos grandes investimentos.
+                </p>
               </div>
             </div>
-            <p className="text-slate-500 text-xs leading-relaxed">
-              Especialista no mercado imobiliário de Manaus e região, com consultoria exclusiva e assessoria completa.
+            <p className="text-slate-400 text-xs leading-relaxed">
+              Especialista no mercado imobiliário de Manaus e região, com consultoria personalizada e acompanhamento completo.
             </p>
           </div>
 
@@ -996,7 +1099,7 @@ function Footer() {
           <div>
             <p className="text-white font-semibold text-sm mb-4">Serviços</p>
             <ul className="space-y-2">
-              {['Compra e Venda', 'Financiamento', 'Regularização', 'Administração de Imóveis'].map(s => (
+              {['Compra e venda', 'Financiamento imobiliário', 'Regularização e documentação', 'Administração de imóveis'].map(s => (
                 <li key={s}>
                   <a
                     href={WA_MSG_GERAL}
@@ -1015,21 +1118,46 @@ function Footer() {
           {/* Contact */}
           <div>
             <p className="text-white font-semibold text-sm mb-4">Contato</p>
-            <ul className="space-y-2 text-xs text-slate-500">
-              <li className="flex items-start gap-2">
-                <span>📍</span>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              <li className="flex items-start gap-2.5">
+                <svg className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
                 <span>Edifício Atrium · R. Sobrinho Maranhão, 310, Loja 13, São Francisco, Manaus/AM · CEP 69079-210</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span>📱</span>
-                <a href="tel:+5592984138859" className="hover:text-slate-300 transition-colors">(92) 98413-8859</a>
+              <li className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <a href="tel:+5592984138859" className="hover:text-white transition-colors">(92) 98413-8859</a>
               </li>
-              <li className="flex items-center gap-2">
-                <span>✉️</span>
-                <a href="mailto:wiltonmendesc@gmail.com" className="hover:text-slate-300 transition-colors">wiltonmendesc@gmail.com</a>
+              <li className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 text-green-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                <a
+                  href={WA_BASE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('footer_whatsapp')}
+                  className="hover:text-white transition-colors"
+                >
+                  Atendimento via WhatsApp
+                </a>
               </li>
-              <li className="flex items-center gap-2">
-                <span>🕐</span>
+              <li className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <a href="mailto:wiltonmendesc@gmail.com" className="hover:text-white transition-colors">wiltonmendesc@gmail.com</a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <svg className="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
                 <span>Segunda a Sábado: 09:00–18:00</span>
               </li>
             </ul>
@@ -1038,11 +1166,11 @@ function Footer() {
 
         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-xs text-center sm:text-left">
-            © {CURRENT_YEAR} Wilton Mendes Imóveis. Todos os direitos reservados.
+            © {CURRENT_YEAR} WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 text-xs text-slate-500">
             <span>
-              Corretor de Imóveis · <strong className="text-slate-400">CRECI 7473</strong> · Manaus/AM
+              {WILTON.name} | <strong className="text-slate-300">{WILTON.creci}</strong> · Manaus/AM
             </span>
             <Link to="/privacidade" className="hover:text-white transition-colors">
               Política de Privacidade
@@ -1060,9 +1188,9 @@ function Footer() {
 // ── App ───────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
   usePageMeta({
-    title: 'Wilton Mendes Imóveis | Corretor de Imóveis em Manaus - AM',
+    title: 'Wilton Mendes | Corretor de Imóveis em Manaus – AM',
     description:
-      'Wilton Mendes Imóveis (CRECI 7473): corretor de imóveis em Manaus - AM com avaliação 5.0 no Google. Compra, venda, lançamentos, financiamento e regularização imobiliária com atendimento personalizado.',
+      'Minha Casa Minha Vida, imóveis de médio e alto padrão, lançamentos e investimentos em Manaus. Consultoria personalizada. CRECI-AM 7473.',
     canonicalPath: '/',
     robots: 'index, follow',
   });
@@ -1073,6 +1201,7 @@ export default function LandingPage() {
       <main>
         <HeroSection />
         <TrustBar />
+        <AudiencesSection />
         <ServicesSection />
         <AboutSection />
         <ReviewsSection />

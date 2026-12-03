@@ -11,7 +11,7 @@ export const WILTON = {
   phoneDisplay: '(92) 98413-8859',
   phoneIntl: '+55-92-98413-8859',
   whatsapp: '5592984138859',
-  creci: 'CRECI 7473',
+  creci: 'CRECI-AM 7473',
   experience: 'Profissional com amplo conhecimento no mercado imobiliário',
   site: 'www.wiltonmendesimoveis.com.br',
   url: SITE_URL,

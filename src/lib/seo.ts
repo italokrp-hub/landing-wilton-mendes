@@ -38,7 +38,7 @@ export function usePageMeta({
   robots = 'index, follow',
 }: PageMetaOptions) {
   useEffect(() => {
-    const normalizedPath = canonicalPath === '/' ? '' : canonicalPath;
+    const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath;
     const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
     document.title = title;

@@ -21,8 +21,12 @@ export default function Navbar() {
               />
             </div>
             <div>
-              <span className="text-[15px] font-bold text-slate-900 tracking-tight leading-none">{WILTON.name}</span>
-              <p className="text-[10px] text-blue-700 leading-none mt-0.5 font-semibold tracking-wide uppercase">Consultoria Imobiliária</p>
+              <span className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-tight uppercase block">
+                WILTON MENDES — NEGÓCIOS IMOBILIÁRIOS
+              </span>
+              <p className="text-[10px] text-blue-700 leading-none mt-0.5 font-semibold tracking-wide uppercase">
+                Do primeiro imóvel aos grandes investimentos.
+              </p>
             </div>
           </Link>
 
